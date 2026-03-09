@@ -1,0 +1,62 @@
+tasks:
+  Cert 1:
+    shell:
+      uv run python -m robocorp.tasks run cert_1.py
+    environment:
+      ROBOCORP_TASKS_DEV_MODE: "false"
+      PYTHONOPTIMIZE: "2"
+      PYTHONUNBUFFERED: "1"
+      LOG_LEVEL: "CRITICAL"
+      RPA_LOG_LEVEL: "CRITICAL"
+      ROBOCORP_LOG_LEVEL: "CRITICAL"
+
+  Cert 2:
+    shell:
+      uv run python -m robocorp.tasks run cert_2.py
+    environment:
+      ROBOCORP_TASKS_DEV_MODE: "false"
+      PYTHONOPTIMIZE: "2"
+      PYTHONUNBUFFERED: "1"
+      LOG_LEVEL: "CRITICAL"
+      RPA_LOG_LEVEL: "CRITICAL"
+      ROBOCORP_LOG_LEVEL: "CRITICAL"
+
+  Cert 3 - Produce:
+    shell:
+      uv run python -m robocorp.tasks run cert_3_producer.py
+    environment:
+      ROBOCORP_TASKS_DEV_MODE: "false"
+      PYTHONOPTIMIZE: "2"
+      PYTHONUNBUFFERED: "1"
+      LOG_LEVEL: "CRITICAL"
+      RPA_LOG_LEVEL: "CRITICAL"
+      ROBOCORP_LOG_LEVEL: "CRITICAL"
+      RC_WORKITEM_INPUT_PATH: devdata/work-items-in/produce-traffic-data/work-items.json  # Initial trigger (if any)
+      RC_WORKITEM_OUTPUT_PATH: output/work-items-in/work-items.json  # Write here for consumer
+
+
+  Cert 3 - Consume:
+    shell:
+      uv run python -m robocorp.tasks run cert_3_consumer.py
+    environment:
+      ROBOCORP_TASKS_DEV_MODE: "false"
+      PYTHONOPTIMIZE: "2"
+      PYTHONUNBUFFERED: "1"
+      LOG_LEVEL: "CRITICAL"
+      RPA_LOG_LEVEL: "CRITICAL"
+      ROBOCORP_LOG_LEVEL: "CRITICAL"
+      RC_WORKITEM_INPUT_PATH: output/work-items-in/work-items.json  # Read producer's output
+      RC_WORKITEM_OUTPUT_PATH: output/work-items-out/work-items.json  # Write consumer's output (if any)
+
+environmentConfigs:
+  - environment_windows_amd64_freeze.yaml
+
+artifactsDir: output
+
+PATH:
+  - .
+PYTHONPATH:
+  - .
+
+ignoreFiles:
+  - .gitignore
